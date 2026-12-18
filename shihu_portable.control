@@ -1,0 +1,3 @@
+comment = 'shihu_portable: pure SQL/PL/pgSQL portable edition of shihu (array statistics)'
+default_version = '0.1.0'
+relocatable = false
