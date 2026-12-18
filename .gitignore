@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 results/oracle_*
+__pycache__/
+*.pyc
+ci-results/

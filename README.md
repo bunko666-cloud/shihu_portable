@@ -2,6 +2,8 @@
   <img src="assets/shihu-logo.png" alt="shihu (石虎) logo" width="200" />
 </p>
 
+[![PostgreSQL 14-19 tests](https://github.com/bunko666-cloud/shihu_portable/actions/workflows/test.yml/badge.svg)](https://github.com/bunko666-cloud/shihu_portable/actions/workflows/test.yml)
+
 # shihu_portable 0.1.0 — 石虎（shihu）的純 SQL / PL/pgSQL 可攜版
 
 > **English summary.** `shihu_portable` is a pure SQL / PL/pgSQL re-implementation of the
@@ -13,7 +15,7 @@
 > `shihu_portable` schema, `CREATE EXTENSION` from the filesystem, or `pg_tle`. Verified on PostgreSQL 19.0
 > (Rocky Linux 10.3 aarch64, ARM64): a 1,532-case Python reference oracle matches the portable edition in
 > 1532/1532 cases in all three install modes. Functional verification only — no performance testing was done.
-> License: PostgreSQL License.
+> License: PostgreSQL License. Supported PostgreSQL versions: 14–19 (tested).
 
 shihu（Rust/pgrx 擴充，[github.com/bunko666-cloud/shihu](https://github.com/bunko666-cloud/shihu)，commit `9246228`）提供陣列統計函式 `shihu_*`。
 在 Amazon RDS、GCP Cloud SQL 等託管服務上無法安裝自行編譯的 Rust 擴充，而且這些服務也沒有提供 PL/Python、PL/R。
@@ -73,7 +75,7 @@ pg_tle 一律把擴充寫成 `relocatable = false`，所以 pg_tle 路徑也會�
 | IMMUTABLE / STRICT / PARALLEL | 一致：90 個函式皆 IMMUTABLE、STRICT、PARALLEL SAFE；聚合 IMMUTABLE、非 STRICT、PARALLEL UNSAFE |
 | 實作語言 | 81 個 LANGUAGE sql、9 個 plpgsql；聚合以 SQL 的 SFUNC 定義 |
 | 內部輔助函式 | 32 個，名稱以 `shihu_portable_` 開頭 |
-| PostgreSQL | 在 19.0 驗證 |
+| PostgreSQL | 支援 14–19（已測試）：14.25、15.20、16.16、17.12、18.7、19.0，三種安裝方式（plain、檔案系統 CREATE EXTENSION、pg_tle 1.5.3）的 Python 參考對照全部通過；GitHub Actions 對 PG 14–19 持續測試。 / Supported PostgreSQL versions: 14–19 (tested) |
 | pg_tle | 1.5.3（官方支援 PG 12–19），在 PG 19.0 正式版編譯、安裝、註冊成功 |
 
 LANGUAGE plpgsql 的 9 個是：`shihu_sum(numeric[])`、`shihu_mean(numeric[])`、`shihu_mode(numeric[])`、`shihu_range(numeric[])`
